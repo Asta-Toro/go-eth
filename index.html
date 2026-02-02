@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GO-ETH | Discover Ethiopia</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #da291c; /* Ethiopian red */
+            --secondary-color: #fcd116; /* Ethiopian yellow */
+            --accent-color: #078930; /* Ethiopian green */
+            --dark-color: #1a1a1a;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        
+        .ethiopia-flag {
+            display: inline-block;
+            width: 30px;
+            height: 20px;
+            background: linear-gradient(to bottom, 
+                #078930 33%, 
+                #fcd116 33% 66%, 
+                #da291c 66%);
+            margin-right: 8px;
+            border-radius: 2px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://media.istockphoto.com/id/672077498/photo/panorama-of-semien-mountains-and-valley-around-lalibela-ethiopia.jpg?s=612x612&w=0&k=20&c=PTlFhzDQZ0K8gPEOc-kqBlQ_MWn-jRgNCP8qTMCDKew=');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0 80px;
+            margin-top: 76px;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        }
+        
+        .text-center .section-title:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background-color: #b52217;
+            border-color: #b52217;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://media.istockphoto.com/id/672077498/photo/panorama-of-semien-mountains-and-valley-around-lalibela-ethiopia.jpg?s=612x612&w=0&k=20&c=PTlFhzDQZ0K8gPEOc-kqBlQ_MWn-jRgNCP8qTMCDKew=');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0 60px;
+            margin-top: 76px;
+            text-align: center;
+        }
+        
+        .destination-card {
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .destination-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .contact-info {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            height: 100%;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+        
+        .service-card {
+            border-left: 5px solid var(--primary-color);
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .testimonial-card {
+            border-left: 5px solid var(--secondary-color);
+            padding: 20px;
+            background-color: #f8f9fa;
+            margin-bottom: 30px;
+        }
+        
+        .testimonial-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .fixed-top {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 1000;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+        }
+        
+        .newsletter {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .map-container {
+            height: 400px;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section, .page-header {
+                padding: 80px 0 40px;
+                margin-top: 66px;
+            }
+            
+            .carousel-caption {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            
+            .carousel-caption h3 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+    
+    <!-- Navigation (will be loaded via JS) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top" id="mainNavbar">
+        <!-- JS will populate this -->
+    </nav>
+
+    <!-- Main Content Area -->
+    <div id="pageContent">
+        <!-- This will be populated by JavaScript based on the current page -->
+        <!-- Default content (home page) will be shown initially -->
+        <div id="homePage">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h1 class="display-4 fw-bold mb-4">Discover the Wonders of Ethiopia</h1>
+                            <p class="lead mb-4">From ancient historical sites to breathtaking natural landscapes, experience the unique beauty and rich culture of Ethiopia with GO-ETH.</p>
+                            <a href="#destinations" class="btn btn-primary btn-lg me-3">Explore Destinations</a>
+                            <a href="#tours" class="btn btn-outline-light btn-lg">View Tours</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Destinations -->
+            <section class="py-5" id="destinations">
+                <div class="container">
+                    <h2 class="section-title">Featured Destinations</h2>
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card destination-card">
+                                <img src="https://media-cdn.tripadvisor.com/media/photo-s/1a/fa/c9/84/the-rock-hewn-churches.jpg" class="card-img-top destination-img" alt="Lalibela">
+                                <div class="card-body">
+                                    <h5 class="card-title">Lalibela</h5>
+                                    <p class="card-text">Explore the remarkable rock-hewn churches, a UNESCO World Heritage site and a place of pilgrimage for Ethiopian Orthodox Christians.</p>
+                                    <a href="#" class="btn btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card destination-card">
+                                <img src="https://simasafari.com/wp-content/uploads/2019/11/1073987-182568925283997-1376989486-o.jpg" class="card-img-top destination-img" alt="Simien Mountains">
+                                <div class="card-body">
+                                    <h5 class="card-title">Simien Mountains</h5>
+                                    <p class="card-text">Trek through one of Africa's most beautiful mountain ranges, home to unique wildlife like the Gelada baboon and Ethiopian wolf.</p>
+                                    <a href="#" class="btn btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card destination-card">
+                                <img src="https://assets3.thrillist.com/v1/image/3014020/1200x600/scale;;webp=auto;jpeg_quality=85.jpg" class="card-img-top destination-img" alt="Danakil Depression">
+                                <div class="card-body">
+                                    <h5 class="card-title">Danakil Depression</h5>
+                                    <p class="card-text">Witness one of the hottest and most alien landscapes on Earth, with colorful sulfur springs, salt flats, and active volcanoes.</p>
+                                    <a href="#" class="btn btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us -->
+            <section class="py-5 bg-light">
+                <div class="container">
+                    <h2 class="section-title text-center">Why Choose GO-ETH</h2>
+                    <div class="row mt-4">
+                        <div class="col-md-3 text-center mb-4">
+                            <div class="feature-icon">
+                                <i class="bi bi-person-check"></i>
+                            </div>
+                            <h4>Expert Guides</h4>
+                            <p>Our local guides have extensive knowledge of Ethiopia's history, culture, and natural wonders.</p>
+                        </div>
+                        <div class="col-md-3 text-center mb-4">
+                            <div class="feature-icon">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h4>Safe & Secure</h4>
+                            <p>Your safety is our priority. We follow strict safety protocols on all our tours.</p>
+                        </div>
+                        <div class="col-md-3 text-center mb-4">
+                            <div class="feature-icon">
+                                <i class="bi bi-currency-dollar"></i>
+                            </div>
+                            <h4>Best Value</h4>
+                            <p>We offer competitive pricing without compromising on the quality of our services.</p>
+                        </div>
+                        <div class="col-md-3 text-center mb-4">
+                            <div class="feature-icon">
+                                <i class="bi bi-heart"></i>
+                            </div>
+                            <h4>Sustainable Tourism</h4>
+                            <p>We're committed to responsible tourism that benefits local communities.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="py-5" id="testimonials">
+                <div class="container">
+                    <h2 class="section-title">What Our Travelers Say</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="testimonial-card">
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="https://www.shutterstock.com/image-photo/head-shot-portrait-smiling-african-260nw-2653018263.jpg" alt="Sarah Johnson" class="testimonial-img">
+                                    <div>
+                                        <h5 class="mb-0">Sarah Mohammed</h5>
+                                        <small>Ethiopia</small>
+                                    </div>
+                                </div>
+                                <p>"GO-ETH made our Ethiopian adventure unforgettable. The attention to detail and knowledgeable guides made all the difference. Highly recommended!"</p>
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="testimonial-card">
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="https://i.pinimg.com/736x/84/a8/d4/84a8d4444af9722bc66d28455d92faa2.jpg" alt="Michael Chen" class="testimonial-img">
+                                    <div>
+                                        <h5 class="mb-0">Michael Aregay</h5>
+                                        <small>Ethiopia</small>
+                                    </div>
+                                </div>
+                                <p>"The Simien Mountains trek organized by GO-ETH was spectacular. Everything was perfectly planned, and our guide was exceptional. Can't wait to return!"</p>
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter -->
+            <section class="newsletter">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8 text-center">
+                            <h3 class="mb-3">Subscribe to Our Newsletter</h3>
+                            <p class="mb-4">Get the latest travel updates, exclusive offers, and insider tips for your Ethiopian adventure.</p>
+                            <form class="row g-3 justify-content-center" id="newsletterForm">
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="Your Email Address" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer (will be loaded via JS) -->
+    <footer class="footer" id="mainFooter">
+        <!-- JS will populate this -->
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Page data - content for each page
+        const pageData = {
+            home: {
+                title: "GO-ETH | Discover Ethiopia",
+                content: document.getElementById('homePage').innerHTML
+            },
+            about: {
+                title: "About GO-ETH | Discover Ethiopia",
+                content: `
+                    <section class="page-header">
+                        <div class="container">
+                            <h1 class="display-4 fw-bold">About GO-ETH</h1>
+                            <p class="lead">Your trusted partner for discovering the wonders of Ethiopia</p>
+                        </div>
+                    </section>
+                    
+                    <section class="py-5">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <h2 class="section-title">Our Story</h2>
+                                    <p>Founded in 2018, GO-ETH was born from a passion for sharing Ethiopia's incredible cultural heritage, natural beauty, and warm hospitality with the world. Our founders, a group high schoolers from school of indiana grade 12-c, recognized the need for a tourism company that could showcase Ethiopia's diverse attractions while promoting sustainable and responsible travel.</p>
+                                    <p>We hope that one day, GO-ETH will be one of Ethiopia's leading tourism operators, offering carefully curated experiences that range from historical tours to adventure expeditions. We work closely with local communities to ensure our tours are culturally sensitive and economically beneficial to the regions we visit.</p>
+                                    
+                                    <h3 class="mt-5 mb-4">Our Mission</h3>
+                                    <p>To provide exceptional travel experiences that showcase Ethiopia's rich heritage, stunning landscapes, and vibrant cultures while promoting sustainable tourism that benefits local communities.</p>
+                                    
+                                    <h3 class="mt-5 mb-4">Our Vision</h3>
+                                    <p>To become the premier gateway for travelers seeking authentic, transformative experiences in Ethiopia, recognized globally for our commitment to excellence and sustainability.</p>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="card">
+                                        <img src="https://africa.dailynewsegypt.com/wp-content/uploads/2025/10/202403afr_Ethiopia_Amhara.jpg.webp" class="card-img-top" alt="GO-ETH Team">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Our Team</h5>
+                                            <p class="card-text">Our diverse team includes Athenateyos Jenberu, Biruk Beneyam, Tsion Kassaw, Nuhamin Tesfaye, Etsubdink Wolde, Bethany Mesfin, Katim Damte who are passionate about Ethiopia and dedicated to creating unforgettable experiences for our guests.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-5">
+                                <div class="col-12">
+                                    <h2 class="section-title text-center">Our Values</h2>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <div class="service-card">
+                                        <h4><i class="bi bi-globe me-2"></i>Sustainability</h4>
+                                        <p>We are committed to environmentally responsible tourism practices that protect Ethiopia's natural and cultural heritage for future generations.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <div class="service-card">
+                                        <h4><i class="bi bi-people me-2"></i>Community Engagement</h4>
+                                        <p>We work directly with local communities to ensure tourism benefits are shared and cultural exchanges are respectful and meaningful.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <div class="service-card">
+                                        <h4><i class="bi bi-award me-2"></i>Excellence</h4>
+                                        <p>From itinerary planning to on-the-ground execution, we strive for excellence in every aspect of our service to ensure exceptional travel experiences.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                `
+            },
+            contact: {
+                title: "Contact GO-ETH | Discover Ethiopia",
+                content: `
+                    <section class="page-header">
+                        <div class="container">
+                            <h1 class="display-4 fw-bold">Contact Us</h1>
+                            <p class="lead">Get in touch with our team to start planning your Ethiopian adventure</p>
+                        </div>
+                    </section>
+                    
+                    <section class="py-5">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-7 mb-5">
+                                    <h2 class="section-title">Send us a Message</h2>
+                                    <form id="contactForm">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="name" class="form-label">Your Name *</label>
+                                                <input type="text" class="form-control" id="name" required>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="email" class="form-label">Your Email *</label>
+                                                <input type="email" class="form-control" id="email" required>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="subject" class="form-label">Subject</label>
+                                            <input type="text" class="form-control" id="subject">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="message" class="form-label">Message *</label>
+                                            <textarea class="form-control" id="message" rows="5" required></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">Send Message</button>
+                                    </form>
+                                </div>
+                                
+                                <div class="col-lg-5">
+                                    <div class="contact-info">
+                                        <h2 class="section-title">Contact Information</h2>
+                                        <div class="mb-4">
+                                            <h5><i class="bi bi-geo-alt contact-icon"></i>Our Office</h5>
+                                            <p>Bole Road, Addis Ababa, Ethiopia</p>
+                                        </div>
+                                        <div class="mb-4">
+                                            <h5><i class="bi bi-telephone contact-icon"></i>Phone Numbers</h5>
+                                            <p>+251 11 123 4567</p>
+                                            <p>+251 11 123 4568</p>
+                                        </div>
+                                        <div class="mb-4">
+                                            <h5><i class="bi bi-envelope contact-icon"></i>Email</h5>
+                                            <p>info@go-eth.com</p>
+                                            <p>bookings@go-eth.com</p>
+                                        </div>
+                                        <div class="mb-4">
+                                            <h5><i class="bi bi-clock contact-icon"></i>Office Hours</h5>
+                                            <p>Monday - Friday: 8:30 AM - 5:30 PM</p>
+                                            <p>Saturday: 9:00 AM - 1:00 PM</p>
+                                            <p>Sunday: Closed</p>
+                                        </div>
+                                        <div class="mt-5">
+                                            <h5>Follow Us</h5>
+                                            <div class="d-flex mt-3">
+                                                <a href="#" class="me-3 text-dark"><i class="bi bi-facebook fs-4"></i></a>
+                                                <a href="#" class="me-3 text-dark"><i class="bi bi-twitter fs-4"></i></a>
+                                                <a href="#" class="me-3 text-dark"><i class="bi bi-instagram fs-4"></i></a>
+                                                <a href="#" class="text-dark"><i class="bi bi-youtube fs-4"></i></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                           
+                        </div>
+                    </section>
+                `
+            },
+            services: {
+                title: "Services & Tours | GO-ETH",
+                content: `
+                    <section class="page-header">
+                        <div class="container">
+                            <h1 class="display-4 fw-bold">Our Services & Tours</h1>
+                            <p class="lead">Discover Ethiopia with our carefully curated tours and services</p>
+                        </div>
+                    </section>
+                    
+                    <section class="py-5">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-12">
+                                    <h2 class="section-title">Tour Packages</h2>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-4 mb-4">
+                                    <div class="card">
+                                        <img src="https://imgix.brilliant-ethiopia.com/Biete-Giyorgis-Lalibela.JPG?auto=format,enhance,compress&fit=crop&crop=entropy,faces,focalpoint&w=1880&h=740&q=30" class="card-img-top" alt="Historical Tours">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Historical & Cultural Tours</h5>
+                                            <p class="card-text">Explore Ethiopia's rich history with visits to ancient sites like Lalibela, Axum, Gondar, and Harar.</p>
+                                            <ul class="list-unstyled">
+                                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Lalibela Rock Churches</li>
+                                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Axum's Ancient Stelae</li>
+                                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Gondar's Royal Enclosure</li>
+                                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Harar's Walled City</li>
+                                            </ul>
+                                            <p class="fw-bold mt-3">From 12,000 birr (7 days)</p>
+                                            <a href="#" class="btn btn-primary">Book Now</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <div class="card">
+                                        <img src="https://d1nbov8v9tbmnu.cloudfront.net/1755856642515.webp" class="card-img-top" alt="Adventure Tours">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Adventure & Trekking</h5>
+                                            <p class="card-text">Experience Ethiopia's stunning landscapes with trekking in the Simien and Bale Mountains.</p>
+                                            <ul class="list-unstyled">
+                                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Simien Mountains Trek</li>
+                                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Bale Mountains National Park</li>
+                                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Danakil Depression Expedition</li>
+                                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Blue Nile Falls Hike</li>
+                                            </ul>
+                                            <p class="fw-bold mt-3">From 15,000 birr (10 days)</p>
+                                            <a href="#" class="btn btn-primary">Book Now</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <div class="card">
+                                        <img src="https://i0.wp.com/taitutour.com/wp-content/uploads/2024/07/file-49-1.jpg?resize=854%2C454&ssl=1" class="card-img-top" alt="Festival Tours">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Festival & Special Events</h5>
+                                            <p class="card-text">Witness Ethiopia's vibrant cultural festivals including Timket, Meskel, and Ethiopian Christmas.</p>
+                                            <ul class="list-unstyled">
+                                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Timket (Epiphany) Celebration</li>
+                                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Meskel (Finding of the True Cross)</li>
+                                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Ethiopian Christmas (Genna)</li>
+                                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Irreecha (Thanksgiving Festival)</li>
+                                            </ul>
+                                            <p class="fw-bold mt-3">From 18,000 birr (8 days)</p>
+                                            <a href="#" class="btn btn-primary">Book Now</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-5">
+                                <div class="col-12">
+                                    <h2 class="section-title">Additional Services</h2>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="service-card">
+                                        <h4><i class="bi bi-airplane me-2"></i>Flight Bookings</h4>
+                                        <p>We can arrange domestic flights to help you maximize your time exploring Ethiopia's diverse regions.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="service-card">
+                                        <h4><i class="bi bi-building me-2"></i>Accommodation</h4>
+                                        <p>From luxury hotels to authentic eco-lodges, we book accommodation that matches your preferences and budget.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="service-card">
+                                        <h4><i class="bi bi-translate me-2"></i>Translation Services</h4>
+                                        <p>Our professional translators can assist with Amharic, Oromo, Tigrinya, and other local languages.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="service-card">
+                                        <h4><i class="bi bi-car-front me-2"></i>Transportation</h4>
+                                        <p>Comfortable, reliable transportation with experienced drivers for all our tours and custom itineraries.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-5">
+                                <div class="col-12">
+                                    <div class="bg-light p-5 rounded text-center">
+                                        <h3 class="mb-3">Customize Your Trip</h3>
+                                        <p class="mb-4">Don't see exactly what you're looking for? We specialize in creating custom itineraries tailored to your interests, schedule, and budget.</p>
+                                        <a href="#" class="btn btn-primary btn-lg" onclick="loadPage('contact')">Request a Custom Tour</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                `
+            },
+            destinations: {
+                title: "Destinations | GO-ETH",
+                content: `
+                    <section class="page-header">
+                        <div class="container">
+                            <h1 class="display-4 fw-bold">Ethiopian Destinations</h1>
+                            <p class="lead">Explore the diverse regions and attractions of Ethiopia</p>
+                        </div>
+                    </section>
+                    
+                    <section class="py-5">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-12">
+                                    <h2 class="section-title">Popular Regions</h2>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-6 mb-4">
+                                    <div class="destination-card">
+                                        <img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/07/a5/d0/15.jpg" class="destination-img" alt="Northern Ethiopia">
+                                        <div class="p-4">
+                                            <h4>Northern Historical Circuit</h4>
+                                            <p>The historical heart of Ethiopia, featuring ancient cities, rock-hewn churches, and medieval castles.</p>
+                                            <ul>
+                                                <li>Lalibela - 11 remarkable rock-hewn churches</li>
+                                                <li>Axum - Ancient kingdom with towering stelae</li>
+                                                <li>Gondar - The "Camelot of Africa" with medieval castles</li>
+                                                <li>Tigray - Remote rock churches with stunning views</li>
+                                            </ul>
+                                            <a href="#" class="btn btn-outline-primary">Explore Northern Circuit</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="destination-card">
+                                        <img src="https://amanethiopiatours.com/wp-content/uploads/2020/12/simen-mounain-national-park-chelada-baboon-1.jpg" class="destination-img" alt="Simien Mountains">
+                                        <div class="p-4">
+                                            <h4>Simien Mountains National Park</h4>
+                                            <p>A UNESCO World Heritage site known as the "Roof of Africa" with dramatic landscapes and unique wildlife.</p>
+                                            <ul>
+                                                <li>Ras Dashen - Ethiopia's highest peak at 4,550m</li>
+                                                <li>Gelada baboons - Found only in the Ethiopian highlands</li>
+                                                <li>Ethiopian wolf - The world's rarest canid</li>
+                                                <li>Spectacular trekking routes for all levels</li>
+                                            </ul>
+                                            <a href="#" class="btn btn-outline-primary">Explore Simien Mountains</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="destination-card">
+                                        <img src="https://timelessethiopia.com/wp-content/uploads/2023/05/xdanakil-4.jpg.pagespeed.ic.iR3VQEMiAL.jpg" class="destination-img" alt="Danakil Depression">
+                                        <div class="p-4">
+                                            <h4>Danakil Depression & Afar Region</h4>
+                                            <p>One of the hottest and most geologically active places on Earth, with surreal landscapes and colorful mineral formations.</p>
+                                            <ul>
+                                                <li>Erta Ale - One of the world's few permanent lava lakes</li>
+                                                <li>Dallol - A hydrothermal field with vibrant colors</li>
+                                                <li>Lake Assal - One of the lowest points on Earth</li>
+                                                <li>Salt flats - Where traditional salt extraction continues</li>
+                                            </ul>
+                                            <a href="#" class="btn btn-outline-primary">Explore Danakil Depression</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="destination-card">
+                                        <img src="https://cdn.atrsafari.com/cdn/05explore/locations-and-lodges/africa/ethiopia/southern-omo-valley/0/stills/02river/01JS03-IM0201-southern-omo-valley.jpg" class="destination-img" alt="Omo Valley">
+                                        <div class="p-4">
+                                            <h4>Omo Valley & Southern Ethiopia</h4>
+                                            <p>Home to diverse ethnic groups with rich cultural traditions, and abundant wildlife in national parks.</p>
+                                            <ul>
+                                                <li>Cultural encounters with indigenous tribes</li>
+                                                <li>Mago and Omo National Parks for wildlife viewing</li>
+                                                <li>Konso cultural landscape - UNESCO World Heritage site</li>
+                                                <li>Turmi and Key Afer markets for authentic experiences</li>
+                                            </ul>
+                                            <a href="#" class="btn btn-outline-primary">Explore Omo Valley</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-5">
+                                <div class="col-12">
+                                    <div class="bg-primary text-white p-5 rounded">
+                                        <h3 class="mb-3">When to Visit Ethiopia</h3>
+                                        <p>Ethiopia has three main seasons: the dry season (October to May) is ideal for trekking and historical site visits; the rainy season (June to September) offers lush green landscapes; and the "small rains" (March to April) are perfect for birdwatching and visiting southern regions.</p>
+                                        <a href="#" class="btn btn-light mt-3">View Travel Calendar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                `
+            }
+        };
+
+        // Current page state
+        let currentPage = 'home';
+
+        // DOM Content Loaded event
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the page
+            initNavbar();
+            initFooter();
+            loadPage(currentPage);
+            initBackToTop();
+            
+            // Handle newsletter form submission
+            const newsletterForm = document.getElementById('newsletterForm');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for subscribing to our newsletter!');
+                    newsletterForm.reset();
+                });
+            }
+        });
+
+        // Initialize the navigation bar
+        function initNavbar() {
+            const navbarHTML = `
+                <div class="container">
+                    <a class="navbar-brand" href="#" onclick="loadPage('home'); return false;">
+                        <span class="ethiopia-flag"></span>
+                        <span class="logo-text">GO-ETH</span>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                                <a class="nav-link ${currentPage === 'home' ? 'active' : ''}" href="#" onclick="loadPage('home'); return false;">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${currentPage === 'about' ? 'active' : ''}" href="#" onclick="loadPage('about'); return false;">About Us</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${currentPage === 'destinations' ? 'active' : ''}" href="#" onclick="loadPage('destinations'); return false;">Destinations</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${currentPage === 'services' ? 'active' : ''}" href="#" onclick="loadPage('services'); return false;">Services</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${currentPage === 'contact' ? 'active' : ''}" href="#" onclick="loadPage('contact'); return false;">Contact Us</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('mainNavbar').innerHTML = navbarHTML;
+        }
+
+        // Initialize the footer
+        function initFooter() {
+            const footerHTML = `
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-4 mb-4">
+                            <h4 class="mb-4">GO-ETH</h4>
+                            <p>Your trusted partner for discovering the wonders of Ethiopia. We offer unique travel experiences that showcase Ethiopia's rich heritage, stunning landscapes, and vibrant cultures.</p>
+                            <div class="d-flex mt-4">
+                                <a href="#" class="me-3"><i class="bi bi-facebook fs-5"></i></a>
+                                <a href="#" class="me-3"><i class="bi bi-twitter fs-5"></i></a>
+                                <a href="#" class="me-3"><i class="bi bi-instagram fs-5"></i></a>
+                                <a href="#"><i class="bi bi-youtube fs-5"></i></a>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-6 mb-4">
+                            <h5 class="mb-4">Quick Links</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><a href="#" onclick="loadPage('home'); return false;">Home</a></li>
+                                <li class="mb-2"><a href="#" onclick="loadPage('about'); return false;">About Us</a></li>
+                                <li class="mb-2"><a href="#" onclick="loadPage('destinations'); return false;">Destinations</a></li>
+                                <li class="mb-2"><a href="#" onclick="loadPage('services'); return false;">Services</a></li>
+                                <li class="mb-2"><a href="#" onclick="loadPage('contact'); return false;">Contact Us</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <h5 class="mb-4">Services</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><a href="#">Historical Tours</a></li>
+                                <li class="mb-2"><a href="#">Adventure Trekking</a></li>
+                                <li class="mb-2"><a href="#">Cultural Experiences</a></li>
+                                <li class="mb-2"><a href="#">Custom Itineraries</a></li>
+                                <li class="mb-2"><a href="#">Group Travel</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-3 mb-4">
+                            <h5 class="mb-4">Contact Info</h5>
+                            <p><i class="bi bi-geo-alt me-2"></i>Bole Road, Addis Ababa, Ethiopia</p>
+                            <p><i class="bi bi-telephone me-2"></i>+251 11 123 4567</p>
+                            <p><i class="bi bi-envelope me-2"></i>info@go-eth.com</p>
+                        </div>
+                    </div>
+                    <div class="copyright">
+                        <p>&copy; ${new Date().getFullYear()} GO-ETH Tourism. All rights reserved.</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('mainFooter').innerHTML = footerHTML;
+        }
+
+        // Load a specific page
+        function loadPage(pageName) {
+            if (!pageData[pageName]) return;
+            
+            // Update current page
+            currentPage = pageName;
+            
+            // Update page title
+            document.title = pageData[pageName].title;
+            
+            // Update page content
+            document.getElementById('pageContent').innerHTML = pageData[pageName].content;
+            
+            // Update navbar active state
+            updateNavbarActiveState();
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Reinitialize any event listeners for forms on the new page
+            if (pageName === 'contact') {
+                const contactForm = document.getElementById('contactForm');
+                if (contactForm) {
+                    contactForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        alert('Thank you for your message! We will get back to you within 24 hours.');
+                        contactForm.reset();
+                    });
+                }
+            }
+            
+            // Reinitialize newsletter form if present
+            const newsletterForm = document.getElementById('newsletterForm');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for subscribing to our newsletter!');
+                    newsletterForm.reset();
+                });
+            }
+        }
+
+        // Update navbar active state
+        function updateNavbarActiveState() {
+            const navLinks = document.querySelectorAll('#mainNavbar .nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                
+                // Determine which link should be active based on current page
+                const linkText = link.textContent.trim();
+                if (
+                    (currentPage === 'home' && linkText === 'Home') ||
+                    (currentPage === 'about' && linkText === 'About Us') ||
+                    (currentPage === 'destinations' && linkText === 'Destinations') ||
+                    (currentPage === 'services' && linkText === 'Services') ||
+                    (currentPage === 'contact' && linkText === 'Contact Us')
+                ) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Initialize back to top button
+        function initBackToTop() {
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+    </script>
+</body>
+</html>
